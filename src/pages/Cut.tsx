@@ -25,8 +25,8 @@ const BARBERSHOPS: Barbershop[] = [
     id: 1,
     name: {
       fa: "هگرستن استریت کات",
-      en: "Hagersten StreetCut",
-      sv: "Hagersten StreetCut",
+      en: "Hägersten StreetCut",
+      sv: "Hägersten StreetCut",
     },
     address: {
       fa: "هگرستنس گاتا 15، استکهلم",
