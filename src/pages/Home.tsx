@@ -25,16 +25,16 @@ export default function Home() {
           🏵️
         </text>
       </svg>
-      <h1 className="text-3xl md:text-4xl font-bold text-center mb-4 text-fuchsia-700">
+      <h1 className="text-3xl md:text-4xl font-bold text-center mb-4 text-blue-700">
         {t.welcome}
       </h1>
       <p className="text-lg text-center mb-8 text-slate-600">{t.homeDesc}</p>
       <Link
-        to="/lessons"
+        to="/cut"
         onClick={async () => {
           await haptics.buttonPress();
         }}
-        className="bg-fuchsia-500 hover:bg-fuchsia-600 active:scale-95 transition transform text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl focus:ring-2 focus:ring-fuchsia-300 animate-pulse"
+        className="bg-blue-500 hover:bg-blue-600 active:scale-95 transition transform text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl focus:ring-2 focus:ring-blue-300 animate-pulse"
       >
         {t.getStarted}
       </Link>

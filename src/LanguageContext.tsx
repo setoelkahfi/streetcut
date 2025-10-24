@@ -16,7 +16,7 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [lang, setLang] = useState<SupportedLanguage>("fa");
+  const [lang, setLang] = useState<SupportedLanguage>("en");
   const t = translations[lang];
 
   return (

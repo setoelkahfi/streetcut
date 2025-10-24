@@ -1,7 +1,7 @@
 export interface Translation {
   appName: string;
   home: string;
-  lessons: string;
+  cut: string;
   profile: string;
   welcome: string;
   homeDesc: string;
@@ -27,7 +27,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
   fa: {
     appName: "رومی",
     home: "خانه",
-    lessons: "درس‌ها",
+    cut: "برش",
     profile: "پروفایل",
     welcome: "به رومی خوش آمدید!",
     homeDesc: "روشی سرگرم‌کننده برای یادگیری زبان فارسی.",
@@ -49,7 +49,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
   en: {
     appName: "StreetCut",
     home: "Home",
-    lessons: "Lessons",
+    cut: "Cut",
     profile: "Profile",
     welcome: "Welcome to StreetCut!",
     homeDesc: "A fun way to get a fresh look.",
@@ -71,7 +71,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
   sv: {
     appName: "StreetCut",
     home: "Hem",
-    lessons: "Lektioner",
+    cut: "Cut",
     profile: "Profil",
     welcome: "Välkommen till StreetCut!",
     homeDesc: "Ett roligt sätt att lära sig persiska.",

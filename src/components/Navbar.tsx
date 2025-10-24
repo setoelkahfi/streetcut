@@ -1,12 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { useLang } from "../LanguageContext";
-import { SupportedLanguage } from "../i18n";
 import haptics from "./../utils/haptics";
 
 interface NavItem {
   path: string;
-  key: "home" | "lessons" | "profile";
+  key: "home" | "cut" | "profile";
   icon: React.JSX.Element;
 }
 
@@ -18,7 +17,7 @@ const navItems: NavItem[] = [
       <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path
           d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4h-4v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.5z"
-          stroke="#a21caf"
+          stroke="#0088E0"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
@@ -26,13 +25,13 @@ const navItems: NavItem[] = [
     ),
   },
   {
-    path: "/lessons",
-    key: "lessons",
+    path: "/cut",
+    key: "cut",
     icon: (
       <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path
           d="M4 19V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v13M9 6v13"
-          stroke="#a21caf"
+          stroke="#0088E0"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
@@ -44,10 +43,10 @@ const navItems: NavItem[] = [
     key: "profile",
     icon: (
       <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" stroke="#a21caf" strokeWidth="1.5" />
+        <circle cx="12" cy="8" r="4" stroke="#0088E0" strokeWidth="1.5" />
         <path
           d="M4 20v-1a7 7 0 0 1 14 0v1"
-          stroke="#a21caf"
+          stroke="#0088E0"
           strokeWidth="1.5"
         />
       </svg>
@@ -57,7 +56,7 @@ const navItems: NavItem[] = [
 
 export default function Navbar() {
   const location = useLocation();
-  const { t, lang, setLang } = useLang();
+  const { t, lang } = useLang();
   const isRTL = lang === "fa";
 
   const handleNavClick = async () => {
@@ -72,20 +71,7 @@ export default function Navbar() {
         dir={isRTL ? "rtl" : "ltr"}
       >
         <div className="max-w-2xl mx-auto flex flex-row justify-between items-center px-4 py-3 w-full">
-          <span className="font-bold text-xl text-fuchsia-600">
-            {t.appName}
-          </span>
-          <select
-            className="rounded border px-2 py-1 bg-white text-sm text-fuchsia-700 cursor-pointer shadow"
-            value={lang}
-            onClick={handleNavClick}
-            onChange={(e) => setLang(e.target.value as SupportedLanguage)}
-            aria-label="Change language"
-          >
-            <option value="fa">فارسی</option>
-            <option value="en">English</option>
-            <option value="sv">Svenska</option>
-          </select>
+          <span className="font-bold text-xl text-cut-blue">{t.appName}</span>
         </div>
       </div>
 
@@ -101,8 +87,8 @@ export default function Navbar() {
                   className={`flex flex-col items-center justify-center gap-1 px-3 py-1 rounded transition-all duration-200
                     ${
                       location.pathname === item.path
-                        ? "bg-fuchsia-100 text-fuchsia-900 shadow font-semibold"
-                        : "hover:bg-fuchsia-50 text-slate-800"
+                        ? "bg-cut-red-100 text-cut-blue-900 shadow font-semibold"
+                        : "hover:bg-cut-red-50 text-slate-800"
                     }`}
                   style={{ minWidth: 60 }}
                 >
