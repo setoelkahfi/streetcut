@@ -36,7 +36,7 @@ export default function Home() {
         }}
         className="bg-blue-500 hover:bg-blue-600 active:scale-95 transition transform text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl focus:ring-2 focus:ring-blue-300 animate-pulse"
       >
-        {t.getStarted}
+        {t.bookNow}
       </Link>
     </section>
   );

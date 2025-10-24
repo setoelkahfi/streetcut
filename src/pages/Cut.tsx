@@ -25,8 +25,8 @@ const BARBERSHOPS: Barbershop[] = [
     id: 1,
     name: {
       fa: "هگرستن استریت کات",
-      en: "Hagersten Street Cut",
-      sv: "Hagersten Street Cut",
+      en: "Hagersten StreetCut",
+      sv: "Hagersten StreetCut",
     },
     address: {
       fa: "هگرستنس گاتا 15، استکهلم",
@@ -217,7 +217,7 @@ const BARBERSHOPS: Barbershop[] = [
 
 export default function Cut() {
   const [selectedShop, setSelectedShop] = useState<Barbershop | null>(null);
-  const { t, lang } = useLang();
+  const { lang } = useLang();
   const isRTL = lang === "fa";
   const dir = isRTL ? "rtl" : "ltr";
   const align = isRTL ? "text-right" : "text-left";
@@ -244,7 +244,6 @@ export default function Cut() {
 
   return (
     <section dir={dir} className={`pb-12 ` + align}>
-      <h2 className="text-2xl font-bold mb-2 text-blue-700">{t.cut}</h2>
       <div className="grid gap-4">
         {BARBERSHOPS.map((shop) => (
           <CutCard
