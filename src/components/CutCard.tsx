@@ -1,4 +1,5 @@
 import { useLang } from "../LanguageContext";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 interface CutCardProps {
   name: string;
@@ -169,14 +170,24 @@ export default function CutCard({
           </button>
           <button
             className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors text-sm"
-            onClick={(e) => {
+            onClick={async (e) => {
               e.stopPropagation();
-              window.open(
-                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+              try {
+                // Try to open in native maps app
+                const mapsUrl = `maps://?q=${encodeURIComponent(address)}`;
+                const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                   address,
-                )}`,
-                "_blank",
-              );
+                )}`;
+
+                try {
+                  await openUrl(mapsUrl);
+                } catch {
+                  // If maps:// doesn't work, try Google Maps URL
+                  await openUrl(googleMapsUrl);
+                }
+              } catch (error) {
+                console.error("Failed to open maps:", error);
+              }
             }}
           >
             {lang === "fa"

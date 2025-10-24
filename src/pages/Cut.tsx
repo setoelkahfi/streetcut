@@ -1,6 +1,9 @@
+import { useState } from "react";
 import CutCard from "../components/CutCard";
+import BarbershopDetail from "../components/BarbershopDetail";
 import { useLang } from "../LanguageContext";
 import haptics from "../utils/haptics";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 interface Barbershop {
   id: number;
@@ -213,10 +216,31 @@ const BARBERSHOPS: Barbershop[] = [
 ];
 
 export default function Cut() {
+  const [selectedShop, setSelectedShop] = useState<Barbershop | null>(null);
   const { t, lang } = useLang();
   const isRTL = lang === "fa";
   const dir = isRTL ? "rtl" : "ltr";
   const align = isRTL ? "text-right" : "text-left";
+
+  const handleDirections = async (shop: Barbershop) => {
+    const address = shop.address[lang];
+    // Try to open in native maps app using Tauri opener
+    try {
+      // For macOS, use maps:// URL scheme
+      // For other platforms, fall back to Google Maps URL
+      const mapsUrl = `maps://?q=${encodeURIComponent(address)}`;
+      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+      try {
+        await openUrl(mapsUrl);
+      } catch {
+        // If maps:// doesn't work, try Google Maps URL
+        await openUrl(googleMapsUrl);
+      }
+    } catch (error) {
+      console.error("Failed to open maps:", error);
+    }
+  };
 
   return (
     <section dir={dir} className={`pb-12 ` + align}>
@@ -236,12 +260,26 @@ export default function Cut() {
             types={shop.types}
             onViewDetails={async () => {
               await haptics.cardTap();
-              // Could open a modal or navigate to details page
-              console.log("Selected shop:", shop);
+              setSelectedShop(shop);
             }}
           />
         ))}
       </div>
+
+      {/* Detail Modal */}
+      {selectedShop && (
+        <BarbershopDetail
+          shop={selectedShop}
+          onClose={async () => {
+            await haptics.buttonPress();
+            setSelectedShop(null);
+          }}
+          onDirections={async () => {
+            await haptics.buttonPress();
+            await handleDirections(selectedShop);
+          }}
+        />
+      )}
     </section>
   );
 }

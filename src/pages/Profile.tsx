@@ -23,9 +23,6 @@ export default function Profile() {
         <div className="mb-2">
           <span className="font-semibold">{t.user}:</span> {t.guest}
         </div>
-        <div>
-          <span className="font-semibold">{t.progress}:</span> 2/2 {t.completed}
-        </div>
       </div>
 
       <div className="bg-white/80 shadow rounded-xl px-8 py-4 mt-2 w-full max-w-xs">
