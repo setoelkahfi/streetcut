@@ -1,5 +1,5 @@
-import { useLang } from "../LanguageContext";
-import { SupportedLanguage } from "../i18n";
+import { useLang } from "../context/LanguageContext";
+import { SupportedLanguage } from "../utils/i18n";
 import haptics from "./../utils/haptics";
 
 export default function Profile() {

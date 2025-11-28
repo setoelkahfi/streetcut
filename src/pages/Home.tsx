@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useLang } from "../LanguageContext";
 import haptics from "./../utils/haptics";
+import { useLang } from "../context/LanguageContext";
 
 export default function Home() {
   const { t } = useLang();

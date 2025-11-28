@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { useLang } from "../LanguageContext";
 import haptics from "./../utils/haptics";
+import { useLang } from "../context/LanguageContext";
 
 interface NavItem {
   path: string;

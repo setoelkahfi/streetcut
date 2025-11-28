@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, ReactNode } from "react";
-import { translations, SupportedLanguage, Translation } from "./i18n";
+import { translations, SupportedLanguage, Translation } from "../utils/i18n";
 
 interface LanguageContextType {
   lang: SupportedLanguage;
