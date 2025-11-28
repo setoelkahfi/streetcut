@@ -37,6 +37,9 @@ export interface Translation {
   bookingSuccess: string;
   bookingError: string;
   textToBook: string;
+  googleOAuthLogin: string;
+  appleOAuthLogin: string;
+  logout: string;
 }
 
 export type SupportedLanguage = "fa" | "en" | "sv";
@@ -81,6 +84,9 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "رزرو با موفقیت انجام شد!",
     bookingError: "خطا در رزرو. لطفاً دوباره تلاش کنید.",
     textToBook: "برای رزرو پیامک بفرستید",
+    googleOAuthLogin: "Login with Google",
+    appleOAuthLogin: "Sign in with Apple",
+    logout: "خروج از سیستم",
   },
   en: {
     appName: "Hägersten StreetCut",
@@ -121,6 +127,9 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "Booking successful!",
     bookingError: "Booking error. Please try again.",
     textToBook: "Text to book",
+    googleOAuthLogin: "Login with Google",
+    appleOAuthLogin: "Sign in with Apple",
+    logout: "Log out",
   },
   sv: {
     appName: "Hägersten StreetCut",
@@ -161,5 +170,8 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "Bokning lyckades!",
     bookingError: "Bokningsfel. Försök igen.",
     textToBook: "SMS för att boka",
+    googleOAuthLogin: "Loga in med Google",
+    appleOAuthLogin: "Loga in med Apple",
+    logout: "Loga ut",
   },
 };
