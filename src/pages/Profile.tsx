@@ -125,6 +125,9 @@ export default function Profile() {
       {/* LOGGED OUT */}
       {!user && (
         <div className=" rounded-lg shadow-md p-6">
+          <div className="flex items-center space-x-4 mb-4">
+            {t.oAuthLoginExplanation}
+          </div>
           <button
             onClick={async () => {
               await haptics.buttonPress();

@@ -6,6 +6,7 @@ export interface Translation {
   bookings: string;
   profile: string;
   welcome: string;
+  welcomePersonal: (name: string) => string;
   homeDesc: string;
   bookNow: string;
   viewServices: string;
@@ -37,6 +38,7 @@ export interface Translation {
   bookingSuccess: string;
   bookingError: string;
   textToBook: string;
+  oAuthLoginExplanation: string;
   googleOAuthLogin: string;
   appleOAuthLogin: string;
   logout: string;
@@ -53,6 +55,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookings: "رزرو‌ها",
     profile: "پروفایل",
     welcome: "به هاگرستن استریت کات خوش آمدید!",
+    welcomePersonal: (name) => `به رومی خوش آمد, ${name}!`,
     homeDesc: "بهترین آرایشگاه در جنوب استکهلم",
     bookNow: "رزرو نوبت",
     viewServices: "مشاهده خدمات",
@@ -84,8 +87,9 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "رزرو با موفقیت انجام شد!",
     bookingError: "خطا در رزرو. لطفاً دوباره تلاش کنید.",
     textToBook: "برای رزرو پیامک بفرستید",
-    googleOAuthLogin: "Login with Google",
-    appleOAuthLogin: "Sign in with Apple",
+    oAuthLoginExplanation: "برای مشاهده رزرو خود وارد شوید.",
+    googleOAuthLogin: "ورود با گوگل",
+    appleOAuthLogin: "با اپل وارد شوید",
     logout: "خروج از سیستم",
   },
   en: {
@@ -96,6 +100,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookings: "Bookings",
     profile: "Profile",
     welcome: "Welcome to Hägersten StreetCut!",
+    welcomePersonal: (name) => `Welcome to Hägersten StreetCut, ${name}!`,
     homeDesc: "The best barber shop in South Stockholm",
     bookNow: "Book Now",
     viewServices: "View Services",
@@ -127,6 +132,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "Booking successful!",
     bookingError: "Booking error. Please try again.",
     textToBook: "Text to book",
+    oAuthLoginExplanation: "Login to see your booking.",
     googleOAuthLogin: "Login with Google",
     appleOAuthLogin: "Sign in with Apple",
     logout: "Log out",
@@ -139,6 +145,7 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookings: "Bokningar",
     profile: "Profil",
     welcome: "Välkommen till Hägersten StreetCut!",
+    welcomePersonal: (name) => `Välkommen till Hägersten StreetCut, ${name}!`,
     homeDesc: "Den bästa frisören i södra Stockholm",
     bookNow: "Boka nu",
     viewServices: "Visa tjänster",
@@ -170,8 +177,9 @@ export const translations: Record<SupportedLanguage, Translation> = {
     bookingSuccess: "Bokning lyckades!",
     bookingError: "Bokningsfel. Försök igen.",
     textToBook: "SMS för att boka",
-    googleOAuthLogin: "Loga in med Google",
-    appleOAuthLogin: "Loga in med Apple",
+    oAuthLoginExplanation: "Logga in för att se din bokning.",
+    googleOAuthLogin: "Logga in på Google",
+    appleOAuthLogin: "Logga in på Apple",
     logout: "Loga ut",
   },
 };
