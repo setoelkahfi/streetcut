@@ -4,7 +4,7 @@ import * as Tooltip from "@radix-ui/react-tooltip";
 import Navbar from "./components/Navbar";
 import AnimatedPage from "./components/AnimatedPage";
 import Home from "./pages/Home";
-import Lessons from "./pages/Lessons";
+import Cut from "./pages/Cut";
 import Profile from "./pages/Profile";
 
 export default function App() {
@@ -24,10 +24,10 @@ export default function App() {
               }
             />
             <Route
-              path="/lessons"
+              path="/cut"
               element={
                 <AnimatedPage>
-                  <Lessons />
+                  <Cut />
                 </AnimatedPage>
               }
             />
