@@ -1,4 +1,4 @@
-import { useLang } from "../LanguageContext";
+import { useLang } from "../context/LanguageContext";
 
 interface BarbershopDetailProps {
   shop: {

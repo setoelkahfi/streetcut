@@ -1,5 +1,5 @@
-import { useLang } from "../LanguageContext";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { useLang } from "../context/LanguageContext";
 
 interface CutCardProps {
   name: string;

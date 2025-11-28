@@ -1,9 +1,9 @@
 import { useState } from "react";
 import CutCard from "../components/CutCard";
 import BarbershopDetail from "../components/BarbershopDetail";
-import { useLang } from "../LanguageContext";
 import haptics from "../utils/haptics";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { useLang } from "../context/LanguageContext";
 
 interface Barbershop {
   id: number;

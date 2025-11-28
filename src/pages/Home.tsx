@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
-import { useLang } from "../LanguageContext";
 import haptics from "./../utils/haptics";
+import { useLang } from "../context/LanguageContext";
+import { useAccount } from "../context/AccountContext";
 
 export default function Home() {
   const { t } = useLang();
+  const { user, onLoggedIn, onLoggedOut } = useAccount();
   return (
     <section className="flex flex-col items-center justify-center min-h-[30vh]">
       <svg
@@ -26,7 +28,7 @@ export default function Home() {
         </text>
       </svg>
       <h1 className="text-3xl md:text-4xl font-bold text-center mb-4 text-cut-blue">
-        {t.welcome}
+        {user ? t.welcomePersonal(user.name) : t.welcome}
       </h1>
       <p className="text-lg text-center mb-8 text-slate-600">{t.homeDesc}</p>
       <Link
